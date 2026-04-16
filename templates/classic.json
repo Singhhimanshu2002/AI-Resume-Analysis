@@ -1,0 +1,21 @@
+{
+  "template": "Classic",
+  "sections": {
+    "header": {
+      "name": "{{NAME}}",
+      "contact": "{{EMAIL}} | {{PHONE}} | {{LOCATION}}"
+    },
+    "professionalSummary": "{{SUMMARY}}",
+    "workExperience": [
+      {
+        "position": "{{ROLE}}",
+        "employer": "{{COMPANY}}",
+        "dates": "{{DATES}}",
+        "responsibilities": ["{{BULLET1}}", "{{BULLET2}}"]
+      }
+    ],
+    "skillsAndCompetencies": ["{{SKILL1}}", "{{SKILL2}}"],
+    "education": "{{EDUCATION}}"
+  },
+  "style": "traditional, two-column optional, serif accents"
+}

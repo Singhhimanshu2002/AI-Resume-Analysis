@@ -1,0 +1,25 @@
+{
+  "template": "Modern",
+  "sections": {
+    "header": {
+      "name": "{{NAME}}",
+      "title": "{{TITLE}}",
+      "location": "{{LOCATION}}",
+      "linkedin": "{{LINKEDIN}}",
+      "email": "{{EMAIL}}",
+      "phone": "{{PHONE}}"
+    },
+    "summary": "{{SUMMARY}}",
+    "experience": [
+      {
+        "company": "{{COMPANY}}",
+        "role": "{{ROLE}}",
+        "dates": "{{DATES}}",
+        "bullets": ["{{BULLET1}}", "{{BULLET2}}"]
+      }
+    ],
+    "skills": ["{{SKILL1}}", "{{SKILL2}}"],
+    "education": "{{EDUCATION}}"
+  },
+  "style": "clean, one-page, bold headings, sans-serif"
+}

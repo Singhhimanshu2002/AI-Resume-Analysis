@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Resume Analyzer</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🚀 AI Resume Analyzer</h1>
+      <p>Instant ATS score, skill gaps & premium suggestions | <span id="premiumBadge">Upgrade</span></p>
+    </div>
+
+    <div class="main-content">
+      <!-- Upload & Analyzer -->
+      <div id="uploadSection" class="upload-section">
+        <div class="upload-icon">📄</div>
+        <label id="uploadLabel" class="upload-label" for="resumeFile">Drag & drop your resume (PDF/TXT) or click to browse</label>
+        <input type="file" id="resumeFile" accept=".pdf,.txt,.docx">
+        <input type="text" id="jobDesc" class="job-desc-input" placeholder="Paste job description (optional for matching/skills)">
+        <button id="analyzeBtn" class="analyze-btn" disabled>Analyze Resume</button>
+      </div>
+
+      <!-- Results -->
+      <div class="results-section hidden">
+        <div class="score-card">
+          <h3>ATS Score</h3>
+          <div class="ats-score" id="atsScore">0</div>
+          <div>Keywords matched: <span id="keywordMatches">-</span></div>
+          <div>Job Match: <span id="jobMatchScore">0%</span></div>
+          <div class="score-labels">
+            <span>Formatting</span>
+            <span>Keywords</span>
+            <span>Structure</span>
+          </div>
+        </div>
+
+        <div class="suggestions">
+          <h3>🆓 Free Suggestions</h3>
+          <div id="freeSuggestions"></div>
+        </div>
+
+        <div class="premium-gate" id="premiumSection">
+          <h3>⭐ Premium Suggestions</h3>
+          <div id="premiumSuggestions">
+            <p>Upgrade for AI-powered personalized advice, templates & LinkedIn optimization!</p>
+            <button id="upgradeBtn" class="upgrade-btn">Upgrade to Premium ($4.99/mo)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs for Extra Features -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('analyzer')">Analyzer</button>
+      <button class="tab-btn" onclick="showTab('jobmatch')">Job Matching</button>
+      <button class="tab-btn" onclick="showTab('templates')">Templates</button>
+      <button class="tab-btn" onclick="showTab('linkedin')">LinkedIn Tips</button>
+    </div>
+
+    <!-- Tab Contents -->
+    <div id="analyzer" class="tab-content active">
+      <!-- Main content above handles analyzer -->
+    </div>
+
+    <div id="jobmatch" class="tab-content">
+      <div class="loading">Enter job desc in analyzer & re-analyze for matching score!</div>
+    </div>
+
+    <div id="templates" class="tab-content">
+      <h3>Resume Templates</h3>
+      <p>Apply to your parsed resume:</p>
+      <div id="templatePreview" class="template-preview">Upload resume to preview templates</div>
+    </div>
+
+    <div id="linkedin" class="tab-content">
+      <h3>LinkedIn Optimization</h3>
+      <div id="linkedinTips">Analyze resume first for personalized tips!</div>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div id="errorMsg" class="error hidden"></div>
+  <div id="successMsg" class="success hidden"></div>
+  <div id="loadingSpinner" class="loading hidden">Analyzing your resume... ⏳</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
